@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>スプレッドシート検索</title>
+</head>
+<body>
+  <h1>名前で検索</h1>
+  <input type="text" id="query" placeholder="名前を入力">
+  <button onclick="search()">検索</button>
+  <div id="result"></div>
+
+  <script>
+    async function search() {
+      const q = document.getElementById('query').value;
+      const url = 'https://script.google.com/macros/s/AKfycbxe_DqI0E61unfC-o37ISIUq-OBmOZE3lTnyCAU08z3t1Y8Atl3KuE8Zgwiw6HwVlhPxw/exec?q=' + encodeURIComponent(q);
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.length === 0) {
+          document.getElementById('result').innerHTML = "結果が見つかりませんでした。";
+        } else {
+          let html = "<ul>";
+          data.forEach(item => {
+            html += `<li>${item.name}：${item.phone}</li>`;
+          });
+          html += "</ul>";
+          document.getElementById('result').innerHTML = html;
+        }
+      } catch (error) {
+        document.getElementById('result').innerHTML = "エラーが発生しました。";
+      }
+    }
+  </script>
+</body>
+</html>
